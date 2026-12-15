@@ -1,0 +1,84 @@
+LOGO GRID LINES v2 - Script Adobe Illustrator
+==============================================
+Akurat untuk bentuk BULAT / melengkung.
+
+Pilih logo -> 1 klik -> grid konstruksi langsung jadi.
+Berlaku untuk object vektor, teks, group, compound path,
+dan gambar PNG/JPG (placed image / raster).
+
+KENAPA v1 TIDAK AKURAT UNTUK LOGO BULAT, DAN PERBAIKAN v2
+---------------------------------------------------------
+v1: lingkaran dibuat dari bounding box (inscribed/circumscribed),
+    jadi tidak mengikuti lengkungan logo. Garis hanya lewat anchor
+    point, padahal puncak lengkungan biasanya bukan di anchor.
+    Gambar raster hanya terbaca kotak luarnya.
+
+v2: 1. Lingkaran DI-FIT ke lengkungan asli (least-squares circle fit
+       pada outline yang di-sample). Tiap busur dapat lingkaran +
+       titik pusat + garis radiusnya sendiri. Busur yang tidak cukup
+       bulat tidak dipaksa jadi lingkaran.
+    2. Garis ekstremum sejati (magenta): titik tertinggi/terendah/
+       terkiri/terkanan tiap kurva Bezier dihitung dari turunan kurva.
+    3. Gambar raster di-Image Trace OTOMATIS pada salinannya
+       (gambar asli tidak diubah, salinan trace dihapus sesudahnya),
+       teks di-outline pada salinannya. Jadi bentuk di dalam gambar
+       terbaca, bukan cuma kotaknya.
+    4. Garis anchor berdekatan digabung supaya tidak dobel-dobel.
+    5. Lingkaran bounding box cara v1 masih ada sebagai opsi,
+       default MATI.
+
+UJI PADA LOGO APPLE (file PNG yang dikirim)
+-------------------------------------------
+Preview: preview-logo-apple-v2.png
+Lingkaran hijau menempel pada lengkungan daun, dua lobus atas,
+lekukan gigitan kanan, dua lobus bawah, dan cekungan bawah.
+Simulasi script pada outline logo itu: 13 lingkaran fit,
+galat fit rata-rata 0,7 pt pada logo 812 x 999 pt (< 0,1%).
+
+CARA PAKAI (tanpa install)
+--------------------------
+1. Buka Illustrator, buka file logo/object kamu.
+2. Pilih logo / object / teks / gambar dengan Selection Tool (V).
+3. File > Scripts > Other Script... (Ctrl+F12 / Cmd+F12)
+4. Pilih "Logo Grid Lines.jsx" -> Open.
+5. Atur opsi, klik "Buat Grid". Hasil di layer "Logo Grid Lines".
+
+CARA INSTALL (muncul permanen di File > Scripts)
+------------------------------------------------
+Copy "Logo Grid Lines.jsx" ke folder Scripts Illustrator
+(timpa versi lama bila ada), lalu restart Illustrator:
+
+Windows:
+C:\Program Files\Adobe\Adobe Illustrator [versi]\Presets\en_US\Scripts\
+
+Mac:
+/Applications/Adobe Illustrator [versi]/Presets/en_US/Scripts/
+
+Sesudah itu: pilih object -> File > Scripts > Logo Grid Lines
+
+OPSI DI DIALOG
+--------------
+- Lingkaran fit ke lengkungan asli (hijau) + radius & titik pusat
+- Garis ekstremum kurva / puncak lengkungan (magenta)
+- Garis anchor point (oranye) + penanda anchor
+- Bounding box + garis tepi, garis tengah
+- Opsional: titik tengah segmen, garis singgung, garis handle,
+  perpanjangan sisi lurus, rule of thirds, diagonal,
+  lingkaran bounding box (v1)
+- Ketelitian lingkaran: Ketat (logo bulat) / Normal / Longgar.
+  Bila lingkaran yang ketemu terlalu sedikit, script otomatis
+  melonggarkan toleransi bertahap.
+- Perpanjangan garis (%), ketebalan garis (pt)
+- Jadikan Guides asli Illustrator (bukan garis cetak)
+
+TIPS
+----
+- Semua hasil 1 group di layer "Logo Grid Lines": hide/lock layer
+  untuk menyembunyikan grid, hapus layer untuk menghapus grid.
+- Logo dari gambar PNG: pastikan logo gelap di latar terang/
+  transparan agar Image Trace otomatis bersih. Untuk logo vektor
+  asli hasilnya paling akurat.
+- Terlalu banyak lingkaran? Naikkan ketelitian ke Ketat, atau hapus
+  lingkaran yang tidak perlu (semua terpisah sebagai object).
+- Terlalu sedikit lingkaran? Pilih ketelitian Longgar.
+- File "Logo Grid Lines v1.jsx" adalah versi lama, hanya cadangan.
